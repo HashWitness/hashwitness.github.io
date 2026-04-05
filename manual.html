@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>HashWitness Manual</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --card-bg: #161b22;
+            --primary: #58a6ff;
+            --accent: #7ee787; /* 성공/안전 */
+            --warning: #d29922; /* 경고 */
+            --danger: #f85149; /* 치명적 오류 */
+            --text: #c9d1d9;
+            --code-bg: #010409;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; }
+        
+        h1, h2 { color: var(--primary); border-bottom: 1px solid #30363d; padding-bottom: 10px; }
+        
+        .cmd-box {
+            background-color: var(--code-bg);
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #30363d;
+            font-family: 'Consolas', monospace;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .cmd-box::before {
+            content: "TERMINAL";
+            font-size: 0.7rem;
+            color: #8b949e;
+            position: absolute;
+            top: 5px;
+            right: 10px;
+        }
+
+        .highlight { color: var(--accent); }
+        .comment { color: #8b949e; }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #30363d;
+        }
+
+        .card h3 { margin-top: 0; font-size: 1.1rem; color: var(--accent); }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #30363d;
+        }
+
+        th { color: var(--primary); }
+
+        .status-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            background: #238636;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>⚔️ HashWitness 지휘본부 매뉴얼</h1>
+        <p>본 소프트웨어는 서버리스 의존성을 제거하고 로컬 환경에서 완결되는 <strong>해시 무결성 감시 체계</strong>입니다.</p>
+    </header>
+
+    <section id="getting-started">
+        <h2>1. 초기 기동 (Founder 시퀀스)</h2>
+        <p>최초 실행 시 신원 정보(Identity)가 없을 경우, 시스템은 자동으로 <code>Founder</code> 작전을 선행합니다.</p>
+        <div class="cmd-box">
+            <span class="comment"># ROOT 권한으로 시스템 초기화 및 기동</span><br>
+            sudo python3 cli.py start
+        </div>
+        <p>※ 주의: 신원이 <code>EMPTY</code>인 경우 자동으로 sudo 권한을 요청하며 신원 생성 시퀀스로 진입합니다.</p>
+    </section>
+
+    <section id="commands">
+        <h2>2. 작전 명령 일람</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>명령어</th>
+                    <th>설명</th>
+                    <th>비고</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>start</code></td>
+                    <td>가디언 요새 기동</td>
+                    <td><code>--dev</code> 옵션으로 개발 모드 가능</td>
+                </tr>
+                <tr>
+                    <td><code>stop</code></td>
+                    <td>작전 중단</td>
+                    <td>프로세스 안전 종료</td>
+                </tr>
+                <tr>
+                    <td><code>list</code></td>
+                    <td>감시 목록 확인</td>
+                    <td>현재 등록된 해시 타겟 출력</td>
+                </tr>
+                <tr>
+                    <td><code>log</code></td>
+                    <td>로그 확인</td>
+                    <td>감시 이력 실시간 모니터링</td>
+                </tr>
+                <tr>
+                    <td><code>self_check</code></td>
+                    <td>자기 진단</td>
+                    <td>시스템 무결성 및 환경 점검</td>
+                </tr>
+                <tr>
+                    <td><code>settings</code></td>
+                    <td>설정 관리</td>
+                    <td>에이전트 이름 및 로그 경로 변경</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="debug">
+        <h2>3. 장애 대응 (Traceback)</h2>
+        <p>모듈 로드 실패 시, 터미널에는 간략한 보고만 출력되며 상세한 <strong>Stack Trace</strong>는 로그 파일에 기록됩니다.</p>
+        <div class="cmd-box">
+            <span style="color: var(--danger);">[FATAL] CLI 모듈 로드 실패. 상세 내용은 cli.log를 확인하십시오.</span>
+        </div>
+    </section>
+
+    <div class="feature-grid">
+        <div class="card">
+            <h3>🛡️ 제로 서버 보안</h3>
+            <p>모든 해시 비교 연산은 사령관님의 로컬 CPU에서 처리되며, 외부 전송은 발생하지 않습니다.</p>
+        </div>
+        <div class="card">
+            <h3>📝 직관적 로그</h3>
+            <p>설정된 에이전트 이름과 지정된 로그 파일 경로를 통해 모든 작전 수행 능력을 검증할 수 있습니다.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p style="text-align: center; margin-top: 50px; color: #8b949e;">
+            &copy; 2026 s2dio.kr - Your Local Guardian.
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>

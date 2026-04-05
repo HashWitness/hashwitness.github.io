@@ -1,109 +1,253 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HashWitness | Secure Data Integrity</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap');
-        
-        body {
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background: radial-gradient(circle at center, #112240 0%, #0a192f 100%);
-            color: #e6f1ff;
-            font-family: 'Inter', sans-serif;
-            text-align: center;
-        }
-        .container {
-            max-width: 650px;
-            padding: 40px;
-            border-radius: 20px;
-        }
-        .logo-box {
-            width: 100px;
-            height: 100px;
-            margin: 0 auto 40px;
-            background: rgba(100, 255, 218, 0.05);
-            border: 2px solid #64ffda;
-            border-radius: 24px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 45px;
-            box-shadow: 0 0 20px rgba(100, 255, 218, 0.1);
-        }
-        h1 {
-            font-size: 3rem;
-            font-weight: 700;
-            margin-bottom: 15px;
-            letter-spacing: -1px;
-            background: linear-gradient(to right, #fff, #8892b0);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .tagline {
-            font-size: 1.2rem;
-            color: #64ffda;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            margin-bottom: 30px;
-            font-weight: 400;
-        }
-        p {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #8892b0;
-            margin-bottom: 40px;
-        }
-        .loading-bar {
-            width: 200px;
-            height: 4px;
-            background: #233554;
-            margin: 0 auto;
-            position: relative;
-            overflow: hidden;
-            border-radius: 2px;
-        }
-        .loading-bar::after {
-            content: '';
-            position: absolute;
-            left: -50%;
-            width: 50%;
-            height: 100%;
-            background: #64ffda;
-            animation: loading 2s infinite linear;
-        }
-        @keyframes loading {
-            0% { left: -50%; }
-            100% { left: 100%; }
-        }
-        .footer {
-            margin-top: 60px;
-            font-size: 0.85rem;
-            color: #495670;
-            letter-spacing: 1px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HashWitness v1.0 - 당신의 서버를 지키는 침묵의 감시자</title>
+  <style>
+    /* CSS: 터미널 레트로 감성 */
+    :root {
+      --bg-color: #0a0a0a;
+      --text-color: #f0f0f0;
+      --primary-color: #00ff41; /* 매트릭스 그린 */
+      --secondary-color: #ff0000; /* 경고 레드 */
+      --font-family: 'JetBrains Mono', 'Courier New', monospace;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-family);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* 헤더 (iframe으로 불러올 예정) */
+    #header-frame {
+      width: 100%;
+      height: 80px; /* 적절한 높이 설정 */
+      border: none;
+      overflow: hidden;
+    }
+
+    /* 메인 콘텐츠 영역 */
+    main {
+      max-width: 900px;
+      width: 90%;
+      padding: 40px 0;
+    }
+
+    /* Hero 섹션 */
+    #hero {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    #hero h1 {
+      font-size: 3rem;
+      color: var(--primary-color);
+      text-shadow: 0 0 10px var(--primary-color);
+      margin-bottom: 10px;
+    }
+
+    #hero p {
+      font-size: 1.2rem;
+      color: #888;
+    }
+
+    /* 터미널 데모 */
+    #terminal {
+      background-color: #1a1a1a;
+      border: 1px solid #333;
+      padding: 20px;
+      border-radius: 5px;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    #terminal::before {
+      content: "HASHWITNESS LOG VIEWER v1.0";
+      position: absolute;
+      top: -12px;
+      left: 15px;
+      background-color: #1a1a1a;
+      color: #888;
+      padding: 0 10px;
+      font-size: 0.8rem;
+    }
+
+    .log {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .log-time { color: #888; }
+    .log-info { color: var(--primary-color); }
+    .log-warn { color: #ffca28; }
+    .log-critical { color: var(--secondary-color); font-weight: bold; }
+
+    /* 특장점 섹션 */
+    #features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .feature-card {
+      background-color: #1a1a1a;
+      border: 1px solid #333;
+      padding: 20px;
+      border-radius: 5px;
+      transition: border-color 0.3s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--primary-color);
+    }
+
+    .feature-card h3 {
+      color: var(--primary-color);
+      margin-top: 0;
+    }
+
+    /* 다운로드 버튼 */
+    #download {
+      text-align: center;
+    }
+
+    .download-btn {
+      background-color: transparent;
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      font-family: var(--font-family);
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .download-btn:hover {
+      background-color: var(--primary-color);
+      color: var(--bg-color);
+      box-shadow: 0 0 20px var(--primary-color);
+    }
+
+    /* 푸터 (iframe으로 불러올 예정) */
+    #footer-frame {
+      width: 100%;
+      height: 100px; /* 적절한 높이 설정 */
+      border: none;
+      margin-top: auto;
+    }
+
+    /* 매뉴얼 전용 iframe 스타일 추가 */
+    #manual-section {
+      margin-top: 60px;
+      width: 100%;
+    }
+
+    #manual-section h2 {
+      color: var(--primary-color);
+      border-bottom: 1px solid #333;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    #manual-frame {
+      width: 100%;
+      height: 600px; /* 매뉴얼이 충분히 보일 수 있는 높이 */
+      border: 1px solid #333;
+      border-radius: 5px;
+      background-color: #0d1117; /* manual.html의 배경색과 통일 */
+    }
+
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="logo-box">🛡️</div>
-        <h1>HashWitness</h1>
-        <div class="tagline">The Standard of Data Integrity</div>
-        <p>
-            We are building a decentralized oracle of truth.<br>
-            Infrastructure and automation routines are currently being optimized for global launch.
-        </p>
-        <div class="loading-bar"></div>
-        <div class="footer">
-            &copy; 2026 HASHWITNESS ORG. ALL RIGHTS RESERVED.
-        </div>
+
+  <iframe src="header.html" id="header-frame" title="HashWitness Header"></iframe>
+
+  <main>
+    <section id="hero">
+      <h1>HashWitness</h1>
+      <p>서버리스. 초경량. 제로 트러스트. 당신의 로컬에서 완결되는 해시 무결성 감시자.</p>
+    </section>
+
+    <section id="terminal">
+      <pre class="log">
+<span class="log-time">[2026-04-05 21:00:00]</span> <span class="log-info">[INFO]</span>  HashWitness 엔진 가동 완료.
+<span class="log-time">[2026-04-05 21:00:01]</span> <span class="log-info">[INFO]</span>  감시 대상: 2,134개 파일 등록.
+<span class="log-time">[2026-04-05 21:05:32]</span> <span class="log-warn">[WARN]</span>  파일 변경 감지: /var/www/s2dio.kr/config.php
+<span class="log-time">[2026-04-05 21:05:32]</span> <span class="log-critical">[CRITICAL]</span> HASH MISMATCH DETECTED! 원본과 해시값이 일치하지 않습니다.
+<span class="log-time">[2026-04-05 21:05:32]</span> <span class="log-critical">[ALERT]</span> 상세 내용을 로컬 로그 파일에 기록했습니다.
+      </pre>
+    </section>
+
+    <section id="features">
+      <div class="feature-card">
+        <h3>🛡️ 완전 로컬 완결</h3>
+        <p>어떤 데이터도 외부 서버로 전송되지 않습니다. 오직 당신의 기기 내에서만 로그가 순환합니다.</p>
+      </div>
+      <div class="feature-card">
+        <h3>⚡ 초경량 성능</h3>
+        <p>시스템 부하를 최소화하기 위해 설계되었습니다. CPU와 메모리 점유율이 거의 없습니다.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🔐 제로 서버 운영</h3>
+        <p>중앙 서버리스(Functions) 의존성을 제거하여, 영원히 무료로 운영 비용 걱정 없이 사용할 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section id="manual-section">
+      <h2><span style="color: var(--primary-color);">&gt;</span> SYSTEM_MANUAL.pdf</h2>
+      <iframe src="manual.html" id="manual-frame" title="HashWitness Operation Manual"></iframe>
+    </section>
+
+    <section id="download" style="margin-top: 60px;">
+      <a href="#" class="download-btn">v1.0 다운로드 (소리 소문 없이)</a>
+    </section>
+  </main>
+
+  <iframe src="footer.html" id="footer-frame" title="HashWitness Footer"></iframe>
+
+  <script>
+    // 매뉴얼 iframe의 높이를 내부 콘텐츠에 맞춰 조절하는 함수
+    function resizeManualFrame() {
+      const frame = document.getElementById('manual-frame');
+      if (frame) {
+        // iframe 내부 문서의 body 높이를 가져옵니다.
+        const containerHeight = frame.contentWindow.document.body.scrollHeight;
         
-    </div>
+        // iframe의 높이를 내부 높이 + 여유 공간(20px)으로 설정합니다.
+        frame.style.height = (containerHeight + 20) + 'px';
+      }
+    }
+
+    // iframe이 완전히 로드된 후 함수를 실행합니다.
+    window.addEventListener('load', function() {
+      const manualFrame = document.getElementById('manual-frame');
+      
+      // iframe 내부 콘텐츠가 로드되었을 때 실행
+      manualFrame.addEventListener('load', resizeManualFrame);
+      
+      // 혹시 이미 로드되었을 경우를 대비해 한 번 더 실행
+      if (manualFrame.contentDocument.readyState === 'complete') {
+        resizeManualFrame();
+      }
+    });
+
+    // 창 크기가 변할 때도 높이를 재조절합니다. (반응형 대응)
+    window.addEventListener('resize', resizeManualFrame);
+  </script>
+
 </body>
 </html>
